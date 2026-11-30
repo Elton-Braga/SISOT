@@ -217,6 +217,11 @@ export class Editar implements OnInit {
   /* -------------------------------------------------------
      FASE 1 → reflete na Seção 4 (NOVO)
   ------------------------------------------------------- */
+  public empenhosRealizados: 'moeda' | 'moeda-tda' | '' = '';
+
+  // 3.1 — Processo SEI (exibido apenas quando empenhosRealizados === 'moeda')
+  public processoSeiEmpenho = '';
+
   public processoSei = '';
 
   /* -------------------------------------------------------
@@ -366,7 +371,7 @@ export class Editar implements OnInit {
 ------------------------------------------------------- */
 
   // 3 — Empenhos realizados (campo manual)
-  public empenhosRealizados = '';
+  //public empenhosRealizados = '';
 
   // Tabela — Nota de Empenho (valores fictícios fixos)
   public notasEmpenhoFase9: {
@@ -1161,6 +1166,7 @@ export class Editar implements OnInit {
       },
       fase9: {
         empenhosRealizados: this.empenhosRealizados,
+        processoSeiEmpenho: this.processoSeiEmpenho, // ⬅️ NOVO
         notasEmpenho: this.notasEmpenhoFase9,
         empenhoTdaRealizado: this.empenhoTdaRealizado,
         ordemJudicialAnexos: this.ordemJudicialAnexos.map((f) => f.name),
@@ -1303,6 +1309,12 @@ export class Editar implements OnInit {
 
   cancelar(): void {
     this.router.navigate(['/lista']);
+  }
+
+  onEmpenhosRealizadosChange(valor: 'moeda' | 'moeda-tda'): void {
+    if (valor !== 'moeda') {
+      this.processoSeiEmpenho = '';
+    }
   }
 
   abrirResolucaoCdr(): void {

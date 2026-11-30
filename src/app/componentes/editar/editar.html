@@ -7895,10 +7895,40 @@
                   <!-- =====================================================
          3 — Empenhos realizados (fora do card dos botões)
     ====================================================== -->
+                  <!-- 3 — Empenhos realizados (combobox) -->
                   <mat-form-field appearance="outline" class="full-width">
                     <mat-label>Empenhos realizados</mat-label>
-                    <input matInput [(ngModel)]="empenhosRealizados" />
+                    <mat-select [(ngModel)]="empenhosRealizados">
+                      <mat-option value="moeda">Empenho moeda</mat-option>
+                      <mat-option value="moeda-tda"
+                        >Empenho moeda e TDA</mat-option
+                      >
+                    </mat-select>
                   </mat-form-field>
+
+                  <!-- 3.1 — Processo SEI (só aparece se "Empenho moeda" for selecionado) -->
+                  <mat-form-field
+                    appearance="outline"
+                    class="full-width"
+                    *ngIf="
+                      empenhosRealizados === 'moeda' ||
+                      empenhosRealizados === 'moeda-tda'
+                    "
+                  >
+                    <mat-label>Processo SEI</mat-label>
+                    <input
+                      matInput
+                      [(ngModel)]="processoSeiEmpenho"
+                      placeholder="00000.000000/0000-00"
+                    />
+                  </mat-form-field>
+
+                  <div class="step-actions">
+                    <button mat-flat-button color="primary" type="button">
+                      <mat-icon>assignment</mat-icon>
+                      Despacho
+                    </button>
+                  </div>
 
                   <!-- =====================================================
          TABELA — Nota de Empenho
