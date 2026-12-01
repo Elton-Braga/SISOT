@@ -5630,9 +5630,7 @@
               <!-- FASE 0 - ANÁLISE INICIAL -->
               <!-- ========================================================= -->
               <mat-step>
-                <ng-template matStepLabel>
-                  Fase 0 - Análise Inicial
-                </ng-template>
+                <ng-template matStepLabel> Análise Inicial </ng-template>
 
                 <div class="step-content">
                   <!-- Modalidade de Obtenção -->
@@ -6085,9 +6083,7 @@
 
               <!-- FASE 1 -->
               <mat-step>
-                <ng-template matStepLabel>
-                  Fase 1 - Abertura de Processo
-                </ng-template>
+                <ng-template matStepLabel> Abertura de Processo </ng-template>
 
                 <div class="step-content">
                   <section class="form-section">
@@ -6274,9 +6270,7 @@
 
               <!-- FASE 2 -->
               <mat-step>
-                <ng-template matStepLabel>
-                  Fase 2 - Instrução básica
-                </ng-template>
+                <ng-template matStepLabel> Instrução básica </ng-template>
                 <br />
 
                 <section class="form-section">
@@ -6398,9 +6392,7 @@
 
               <!-- FASE 3 -->
               <mat-step>
-                <ng-template matStepLabel>
-                  Fase 3 - Elaboração de Laudos
-                </ng-template>
+                <ng-template matStepLabel> Elaboração de Laudos </ng-template>
 
                 <div class="step-actions">
                   <button
@@ -6515,7 +6507,7 @@
               <!-- FASE 4 -->
               <mat-step *ngIf="dados?.imovel?.modalidade !== 'Leilão'">
                 <ng-template matStepLabel>
-                  Fase 4 - Negociação de Compra e Venda
+                  Negociação de Compra e Venda
                 </ng-template>
 
                 <div class="step-content">
@@ -6963,7 +6955,7 @@
               <!-- FASE 5 -->
               <mat-step *ngIf="dados?.imovel?.modalidade !== 'Leilão'">
                 <ng-template matStepLabel>
-                  Fase 5 - Publicidade da Proposta
+                  Publicidade da Proposta
                 </ng-template>
 
                 <div class="form-grid">
@@ -7022,19 +7014,10 @@
               <!-- FASE 6 -->
               <mat-step>
                 <ng-template matStepLabel>
-                  Fase 6 - Consulta sobreposição de interesses públicos
+                  Consulta sobreposição de interesses públicos
                 </ng-template>
                 <br />
-                <!-- <button
-                  mat-stroked-button
-                  type="button"
-                  (click)="abrirOficio()"
-                >
-                  Ofício
-                </button>
-                <button mat-flat-button type="button" (click)="abrirOficio()">
-                  Ofício
-                </button>-->
+
                 <br />
                 <hr />
 
@@ -7448,7 +7431,7 @@
               <!-- FASE 7 -->
               <mat-step>
                 <ng-template matStepLabel>
-                  Fase 7 - Análise da Cadeia Dominial
+                  Análise da Cadeia Dominial
                 </ng-template>
 
                 <br />
@@ -7570,7 +7553,7 @@
               <!-- FASE 8 -->
               <mat-step>
                 <ng-template matStepLabel>
-                  Fase 8 - Revisões e Deliberações
+                  Revisões e Deliberações
                 </ng-template>
                 <div class="step-actions">
                   <button mat-flat-button [matMenuTriggerFor]="menuDocumentos">
@@ -7691,189 +7674,19 @@
                 </div>
               </mat-step>
 
-              <!-- FASE 9 -->
-              <!--<mat-step>
-                <ng-template matStepLabel>
-                  Fase 9 - Deliberação do CDR
-                </ng-template>
-
-                <div class="step-actions">
-                  <button mat-flat-button (click)="abrirResolucaoCdr()">
-                    Resolucão CDR
-                  </button>
-                  <br />
-                  <button mat-flat-button (click)="abrirPortariaCdr()">
-                    Portaria CDR
-                  </button>
-                </div>
-                <br />
-                <div class="form-grid">
-                  <mat-form-field appearance="outline">
-                    <mat-label>
-                      Resolução CDR/Portaria de aquisição do imóvel
-                    </mat-label>
-                    <input matInput [matDatepicker]="pickerF9A" />
-                    <mat-datepicker-toggle matIconSuffix [for]="pickerF9A">
-                    </mat-datepicker-toggle>
-                    <mat-datepicker #pickerF9A></mat-datepicker>
-                  </mat-form-field>
-
-                  <a
-                    href="javascript:void(0)"
-                    class="anexo-link"
-                    aria-disabled="true"
-                  >
-                    <mat-icon>description</mat-icon>
-                    Anexo
-                  </a>
-
-                  <mat-form-field appearance="outline">
-                    <mat-label>Publicação no D.O.U.</mat-label>
-                    <input matInput [matDatepicker]="pickerF9B" />
-                    <mat-datepicker-toggle matIconSuffix [for]="pickerF9B">
-                    </mat-datepicker-toggle>
-                    <mat-datepicker #pickerF9B></mat-datepicker>
-                  </mat-form-field>
-
-                  <a
-                    href="javascript:void(0)"
-                    class="anexo-link"
-                    aria-disabled="true"
-                  >
-                    <mat-icon>description</mat-icon>
-                    Anexo
-                  </a>
-                </div>
-
-                <mat-form-field appearance="outline" class="full-width">
-                  <mat-label>Observação</mat-label>
-                  <textarea matInput rows="4"></textarea>
-                </mat-form-field>
-
-                <div class="step-actions">
-                  <button mat-stroked-button matStepperPrevious>Voltar</button>
-
-                  <button mat-flat-button matStepperNext>Próximo</button>
-                </div>
-              </mat-step>-->
-
-              <!-- FASE 10 -->
-              <!--<mat-step>
-                <ng-template matStepLabel>
-                  Fase 10 - Deliberação do CD
-                </ng-template>
-
-                <div class="step-actions">
-                  <button mat-flat-button (click)="abrirResolucaoCd()">
-                    Resolucão CD
-                  </button>
-                  <br />
-                  <button mat-flat-button (click)="abrirPortariaCd()">
-                    Portaria CD
-                  </button>
-                </div>
-                <br />
-
-                <div class="form-grid">
-                  <mat-form-field appearance="outline">
-                    <mat-label>Análise de conformidade</mat-label>
-                    <input matInput [matDatepicker]="pickerF10A" />
-                    <mat-datepicker-toggle matIconSuffix [for]="pickerF10A">
-                    </mat-datepicker-toggle>
-                    <mat-datepicker #pickerF10A></mat-datepicker>
-                  </mat-form-field>
-
-                  <a
-                    href="javascript:void(0)"
-                    class="anexo-link"
-                    aria-disabled="true"
-                  >
-                    <mat-icon>description</mat-icon>
-                    Anexo
-                  </a>
-
-                  <mat-form-field appearance="outline">
-                    <mat-label>Voto para o CD</mat-label>
-                    <input matInput [matDatepicker]="pickerF10B" />
-                    <mat-datepicker-toggle matIconSuffix [for]="pickerF10B">
-                    </mat-datepicker-toggle>
-                    <mat-datepicker #pickerF10B></mat-datepicker>
-                  </mat-form-field>
-
-                  <a
-                    href="javascript:void(0)"
-                    class="anexo-link"
-                    aria-disabled="true"
-                  >
-                    <mat-icon>description</mat-icon>
-                    Anexo
-                  </a>
-
-                  <mat-form-field appearance="outline">
-                    <mat-label>Resolução do CD</mat-label>
-                    <input matInput [matDatepicker]="pickerF10C" />
-                    <mat-datepicker-toggle matIconSuffix [for]="pickerF10C">
-                    </mat-datepicker-toggle>
-                    <mat-datepicker #pickerF10C></mat-datepicker>
-                  </mat-form-field>
-
-                  <a
-                    href="javascript:void(0)"
-                    class="anexo-link"
-                    aria-disabled="true"
-                  >
-                    <mat-icon>description</mat-icon>
-                    Anexo
-                  </a>
-
-                  <mat-form-field appearance="outline">
-                    <mat-label>
-                      Publicação DOU Resolução CD/Portaria
-                    </mat-label>
-                    <input matInput [matDatepicker]="pickerF10D" />
-                    <mat-datepicker-toggle matIconSuffix [for]="pickerF10D">
-                    </mat-datepicker-toggle>
-                    <mat-datepicker #pickerF10D></mat-datepicker>
-                  </mat-form-field>
-
-                  <a
-                    href="javascript:void(0)"
-                    class="anexo-link"
-                    aria-disabled="true"
-                  >
-                    <mat-icon>description</mat-icon>
-                    Anexo
-                  </a>
-                </div>
-
-                <mat-form-field appearance="outline" class="full-width">
-                  <mat-label>Observação</mat-label>
-                  <textarea matInput rows="4"></textarea>
-                </mat-form-field>
-
-                <div class="step-actions">
-                  <button mat-stroked-button matStepperPrevious>Voltar</button>
-
-                  <button mat-flat-button matStepperNext>Próximo</button>
-                </div>
-              </mat-step>-->
-
-              <!-- FASE 11 -->
               <mat-step>
-                <ng-template matStepLabel>
-                  Fase 9 - Atos para Empenho
-                </ng-template>
+                <ng-template matStepLabel> Atos para Empenho </ng-template>
 
                 <div class="step-content">
                   <!-- =====================================================
-         1 e 2 — Botões de geração de documento
-         (padrão idêntico ao da Fase 7 — sem card)
-    ====================================================== -->
+                  1 e 2 — Botões de geração de documento
+                  (padrão idêntico ao da Fase 7 — sem card)
+                  ====================================================== -->
                   <div class="step-actions">
                     <button
                       mat-flat-button
                       type="button"
-                      (click)="gerarAberturaSolicitacaoEmpenho()"
+                      (click)="abrirEmpenho()"
                     >
                       <mat-icon>description</mat-icon>
                       Abertura de solicitação de empenhos
@@ -7893,9 +7706,9 @@
                   <br />
 
                   <!-- =====================================================
-         3 — Empenhos realizados (fora do card dos botões)
-    ====================================================== -->
-                  <!-- 3 — Empenhos realizados (combobox) -->
+                   3 — Empenhos realizados (fora do card dos botões)
+                  ====================================================== -->
+                  <!-- 3 — Empenhos realizados (combobox) 
                   <mat-form-field appearance="outline" class="full-width">
                     <mat-label>Empenhos realizados</mat-label>
                     <mat-select [(ngModel)]="empenhosRealizados">
@@ -7904,9 +7717,9 @@
                         >Empenho moeda e TDA</mat-option
                       >
                     </mat-select>
-                  </mat-form-field>
+                  </mat-form-field>-->
 
-                  <!-- 3.1 — Processo SEI (só aparece se "Empenho moeda" for selecionado) -->
+                  <!-- 3.1 — Processo SEI (só aparece se "Empenho moeda" for selecionado) 
                   <mat-form-field
                     appearance="outline"
                     class="full-width"
@@ -7921,9 +7734,9 @@
                       [(ngModel)]="processoSeiEmpenho"
                       placeholder="00000.000000/0000-00"
                     />
-                  </mat-form-field>
+                  </mat-form-field>-->
 
-                  <div class="step-actions">
+                  <!--<div class="step-actions">
                     <button mat-flat-button color="primary" type="button">
                       <mat-icon>assignment</mat-icon>
                       Despacho
@@ -7938,20 +7751,15 @@
                       Solicitar empenho moeda
                     </button>
 
-                    <button
-                      mat-flat-button
-                      color="primary"
-                      type="button"
-                      
-                    >
+                    <button mat-flat-button color="primary" type="button">
                       <mat-icon>payments</mat-icon>
                       Despacho para pagamento
                     </button>
-                  </div>
+                  </div>-->
 
                   <!-- =====================================================
-         TABELA — Nota de Empenho
-    ====================================================== -->
+                       TABELA — Nota de Empenho
+                      ====================================================== -->
                   <div class="tabela-section">
                     <div class="section-header">
                       <div>
@@ -8091,8 +7899,8 @@
                   </div>
 
                   <!-- =====================================================
-         4 — Empenho TDA realizado
-    ====================================================== -->
+                    4 — Empenho TDA realizado
+                    ======================================== -->
                   <div class="form-section">
                     <h3>Empenho TDA realizado</h3>
 
@@ -8108,8 +7916,8 @@
                   </div>
 
                   <!-- =====================================================
-         5 — Ordem judicial (se houver) — anexo múltiplo
-    ====================================================== -->
+                       5 — Ordem judicial (se houver) — anexo múltiplo
+                             ====================================================== -->
                   <div class="form-section">
                     <h3>Ordem judicial (se houver)</h3>
 
@@ -8186,13 +7994,13 @@
               <!-- FASE 12 -->
               <mat-step>
                 <ng-template matStepLabel>
-                  Fase 10 - Atos de registro e pagamento
+                  Atos de registro e pagamento
                 </ng-template>
                 <br />
 
                 <!-- =====================================================
-       1. ANEXOS — Tipo (combobox) + anexo múltiplo
-  ====================================================== -->
+                           1. ANEXOS — Tipo (combobox) + anexo múltiplo
+                  ====================================================== -->
                 <div class="form-section">
                   <h3>Anexos</h3>
 
@@ -8256,8 +8064,8 @@
                 </div>
 
                 <!-- =====================================================
-       2. REGISTRO DE MATRÍCULA (mantida)
-  ====================================================== -->
+                     2. REGISTRO DE MATRÍCULA (mantida)
+                       ====================================================== -->
                 <section class="form-section tabela-section">
                   <div class="section-header">
                     <div>
@@ -8341,94 +8149,6 @@
                 </section>
 
                 <!-- =====================================================
-       3. ACOMPANHAMENTO DE REGISTRO
-  ====================================================== -->
-                <!--<section class="tabela-section">
-                  <div class="section-header">
-                    <div>
-                      <h3>Acompanhamento de registro</h3>
-                    </div>
-                    <button
-                      mat-stroked-button
-                      type="button"
-                      (click)="adicionarAcompanhamentoRegistro()"
-                    >
-                      <mat-icon>add</mat-icon>
-                      Adicionar linha
-                    </button>
-                  </div>
-
-                  <div class="table-container">
-                    <table class="dados-table">
-                      <thead>
-                        <tr>
-                          <th>Protocolo</th>
-                          <th>Situação</th>
-                          <th>Matrícula</th>
-                          <th class="acoes-col"></th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr
-                          *ngFor="
-                            let item of acompanhamentoRegistro;
-                            let i = index
-                          "
-                        >
-                          <td>
-                            <mat-form-field
-                              appearance="outline"
-                              class="table-field"
-                            >
-                              <input matInput [(ngModel)]="item.protocolo" />
-                            </mat-form-field>
-                          </td>
-                          <td>
-                            <mat-form-field
-                              appearance="outline"
-                              class="table-field"
-                            >
-                              <mat-select [(ngModel)]="item.situacao">
-                                <mat-option value="Em andamento"
-                                  >Em andamento</mat-option
-                                >
-                                <mat-option value="Concluído"
-                                  >Concluído</mat-option
-                                >
-                              </mat-select>
-                            </mat-form-field>
-                          </td>
-                          <td>
-                            <mat-form-field
-                              appearance="outline"
-                              class="table-field"
-                            >
-                              <input matInput [(ngModel)]="item.matricula" />
-                            </mat-form-field>
-                          </td>
-                          <td class="acoes-col">
-                            <button
-                              mat-icon-button
-                              type="button"
-                              (click)="removerAcompanhamentoRegistro(i)"
-                            >
-                              <mat-icon>delete</mat-icon>
-                            </button>
-                          </td>
-                        </tr>
-                        <tr *ngIf="acompanhamentoRegistro.length === 0">
-                          <td colspan="4">
-                            <div class="sem-registros">
-                              Nenhum acompanhamento de registro adicionado.
-                            </div>
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </section>-->
-
-                <!-- =====================================================
        4. DESPACHO PARA PAGAMENTO
   ====================================================== -->
                 <div class="form-section">
@@ -8449,8 +8169,8 @@
                 </div>
 
                 <!-- =====================================================
-       5. ACOMPANHAMENTO DE PAGAMENTO
-  ====================================================== -->
+                   5. ACOMPANHAMENTO DE PAGAMENTO
+                   ====================================================== -->
                 <section class="tabela-section">
                   <div class="section-header">
                     <div>
@@ -8593,8 +8313,8 @@
                 </section>
 
                 <!-- =====================================================
-       OBSERVAÇÃO (mantida)
-  ====================================================== -->
+                            OBSERVAÇÃO (mantida)
+                       ====================================================== -->
                 <br />
                 <mat-form-field appearance="outline" class="full-width">
                   <mat-label>Observação</mat-label>
@@ -8613,9 +8333,7 @@
 
               <!-- FASE 13 -->
               <mat-step>
-                <ng-template matStepLabel>
-                  Fase 11 - Destinação do Imóvel
-                </ng-template>
+                <ng-template matStepLabel> Destinação do Imóvel </ng-template>
 
                 <div class="form-grid"></div>
                 <br /><br />

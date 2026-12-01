@@ -1,1 +1,196 @@
-<p>despacho-empenho-moeda works!</p>
+<!-- =========================================================
+     CONTAINER PRINCIPAL (conteúdo da modal)
+========================================================== -->
+<div class="form-page despacho-modal">
+  <!-- CABEÇALHO -->
+  <header class="pagina-cabecalho">
+    <h1>Despacho de Empenho</h1>
+    <p>
+      Selecione o tipo de empenho realizado para gerar o despacho
+      automaticamente.
+    </p>
+  </header>
+
+  <!-- SEÇÃO 1 — DADOS DO EMPENHO -->
+  <section class="form-section">
+    <div class="section-header">
+      <div>
+        <h2>Dados do empenho</h2>
+        <p class="section-description">
+          Informe o tipo de empenho e o processo SEI correspondente.
+        </p>
+      </div>
+
+      <span class="badge-auto" *ngIf="empenhosRealizados">
+        <mat-icon>bolt</mat-icon>
+        Preenchimento automático
+      </span>
+    </div>
+
+    <div class="form-grid">
+      <!-- Tipo de empenho -->
+      <mat-form-field appearance="outline" class="campo-completo">
+        <mat-label>Empenhos realizados</mat-label>
+        <mat-select [(ngModel)]="empenhosRealizados">
+          <mat-option value="moeda">Empenho moeda</mat-option>
+          <mat-option value="moeda-tda">Empenho moeda e TDA</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <!-- 3.1 — Processo SEI (só aparece se houver seleção) -->
+      <mat-form-field
+        appearance="outline"
+        class="campo-completo"
+        *ngIf="mostraProcessoSei"
+      >
+        <mat-label>Processo SEI</mat-label>
+        <input
+          matInput
+          [(ngModel)]="processoSeiEmpenho"
+          placeholder="00000.000000/0000-00"
+        />
+      </mat-form-field>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 2 — PRÉVIA DO DESPACHO -->
+  <section class="form-section">
+    <div class="section-header">
+      <div>
+        <h2>Prévia do despacho</h2>
+        <p class="section-description">
+          O texto abaixo é gerado automaticamente a partir dos dados do imóvel.
+        </p>
+      </div>
+    </div>
+
+    <!-- Estado vazio -->
+    <p class="documento-vazio" *ngIf="!empenhosRealizados; else documento">
+      Selecione o tipo de empenho acima para visualizar o despacho.
+    </p>
+
+    <!-- Documento -->
+    <ng-template #documento>
+      <article class="documento">
+        <p class="documento-processo">
+          <strong>Processo nº:</strong> {{ processoSeiEmpenho || "—" }}
+        </p>
+
+        <h3 class="documento-titulo">DESPACHO</h3>
+
+        <!-- =====================================================
+             1.1 — EMPENHO MOEDA
+        ====================================================== -->
+        <ng-container *ngIf="empenhosRealizados === 'moeda'">
+          <p>
+            Trata o presente de obtenção do imóvel rural denominado
+            <strong>{{ nomeImovel }}</strong
+            >, com área de <strong>{{ areaRegistrada }}</strong
+            >, localizado no município de
+            <strong>{{ municipio }}/{{ estado }}</strong
+            >, no valor total de <strong>{{ valorTotal }}</strong
+            >.
+          </p>
+
+          <p><strong>Proprietários:</strong></p>
+          <ul class="proprietarios">
+            <li *ngFor="let p of proprietarios">
+              <span class="proprietario-nome">{{ p.nome }}</span> — CPF
+              {{ p.cpf }}
+            </li>
+          </ul>
+
+          <p>
+            Por todo exposto, restituímos o presente a essa Coordenação para
+            conhecimento e, se de acordo, encaminhar à Superintendência Regional
+            do INCRA no <strong>{{ sr }}</strong
+            >, para demais providências que o caso requer.
+          </p>
+        </ng-container>
+
+        <!-- =====================================================
+             1.2 — EMPENHO MOEDA E TDA
+        ====================================================== -->
+        <ng-container *ngIf="empenhosRealizados === 'moeda-tda'">
+          <p>
+            Trata o presente de obtenção do imóvel rural denominado
+            <strong>{{ nomeImovel }}</strong
+            >, com área de <strong>{{ areaRegistrada }}</strong
+            >, localizado no município de
+            <strong>{{ municipio }}/{{ estado }}</strong
+            >, no valor total de <strong>{{ valorTotal }}</strong> sendo:
+          </p>
+
+          <p class="documento-valores">
+            <span
+              >VALOR TOTAL DA TERRA NUA: <strong>{{ valorTda }}</strong></span
+            >
+            <span
+              >VALOR DAS BENFEITORIAS INDENIZÁVEIS:
+              <strong>{{ valorBenfeitorias }}</strong></span
+            >
+          </p>
+
+          <p><strong>Proprietários:</strong></p>
+          <ul class="proprietarios">
+            <li *ngFor="let p of proprietarios">
+              <span class="proprietario-nome">{{ p.nome }}</span> — CPF
+              {{ p.cpf }}
+            </li>
+          </ul>
+
+          <p>
+            Para a emissão dos TDAs, necessita que a Superintendência Regional
+            do INCRA no <strong>{{ sr }}</strong
+            >, especifique a quantidade do valor de
+            <strong>{{ valorTda }}</strong> (valor da terra nua), para cada um
+            dos favorecidos, objetivando assim, o empenho da despesa (se houver
+            saldo orçamentário) e posterior providência por parte desta Divisão
+            no encaminhamento de solicitação de emissão de Títulos da Dívida
+            Agrária - TDAs, junto a Secretaria do Tesouro Nacional.
+          </p>
+
+          <p>
+            Após então, das providências solicitadas, retornar os autos a esta
+            Divisão para prosseguimento.
+          </p>
+
+          <p>
+            Por todo exposto, restituímos o presente a essa Coordenação para
+            conhecimento e, se de acordo, encaminhar à Superintendência Regional
+            do INCRA no <strong>{{ sr }}</strong
+            >, para demais providências que o caso requer.
+          </p>
+        </ng-container>
+
+        <!-- FECHO -->
+        <p class="documento-fecho">Respeitosamente,</p>
+
+        <!-- ASSINATURA + BOTÃO -->
+        <div class="documento-assinatura">
+          <div class="documento-assinatura-bloco">
+            <span class="documento-assinatura-linha"></span>
+            <span class="documento-assinatura-nome">
+              Assinatura do chefe de obtenção
+            </span>
+          </div>
+
+          <button
+            mat-flat-button
+            color="primary"
+            type="button"
+            (click)="enviarParaAssinatura()"
+          >
+            <mat-icon>draw</mat-icon>
+            Enviar para assinatura
+          </button>
+        </div>
+      </article>
+    </ng-template>
+  </section>
+
+  <!-- AÇÕES DA MODAL -->
+  <footer class="form-actions">
+    <button mat-stroked-button type="button" (click)="fechar()">Fechar</button>
+  </footer>
+</div>

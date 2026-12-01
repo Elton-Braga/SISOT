@@ -18,6 +18,8 @@ import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatRadioModule } from '@angular/material/radio';
 import { OrdemServico } from './ordem-servico/ordem-servico';
 import { ResolucaoCdr } from './resolucao-cdr/resolucao-cdr';
+import { DespachoEmpenhoMoeda } from './despacho-empenho-moeda/despacho-empenho-moeda';
+
 import { PortariaCdr } from './portaria-cdr/portaria-cdr';
 import { PortariaCd } from './portaria-cd/portaria-cd';
 import { ResolucaoCd } from './resolucao-cd/resolucao-cd';
@@ -1106,6 +1108,16 @@ export class Editar implements OnInit {
       }
     });
   }*/
+
+  abrirEmpenho(): void {
+    this.dialog.open(DespachoEmpenhoMoeda, {
+      maxWidth: '1100px',
+      width: '800px',
+      maxHeight: '1100px',
+      height: '90%',
+      panelClass: 'dialog-com-rolagem',
+    });
+  }
 
   abrirLaudo(): void {
     this.dialog.open(EmitirLaudo, {
