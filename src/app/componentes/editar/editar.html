@@ -7928,6 +7928,25 @@
                       <mat-icon>assignment</mat-icon>
                       Despacho
                     </button>
+                    <button
+                      mat-flat-button
+                      color="primary"
+                      type="button"
+                      (click)="gerarSolicitacaoEmpenhoMoeda()"
+                    >
+                      <mat-icon>request_quote</mat-icon>
+                      Solicitar empenho moeda
+                    </button>
+
+                    <button
+                      mat-flat-button
+                      color="primary"
+                      type="button"
+                      
+                    >
+                      <mat-icon>payments</mat-icon>
+                      Despacho para pagamento
+                    </button>
                   </div>
 
                   <!-- =====================================================
@@ -8688,93 +8707,6 @@
                     </div>
                   </ng-template>
                 </section>
-
-                <!-- REGISTRO DE MATRÍCULA 
-                <section class="form-section tabela-section">
-                  <div class="section-header">
-                    <div>
-                      <h3>Registro de Matrícula</h3>
-                      <p class="section-description">
-                        Informe o protocolo, situação e o anexo da matrícula de
-                        inteiro teor atualizada.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div
-                    class="table-container"
-                    *ngIf="registrosMatricula.length > 0; else semMatricula"
-                  >
-                    <table class="dados-table">
-                      <thead>
-                        <tr>
-                          <th>Protocolo</th>
-                          <th>Situação</th>
-                          <th>Matrícula (inteiro teor atualizada)</th>
-                        </tr>
-                      </thead>
-
-                      <tbody>
-                        <tr
-                          *ngFor="let reg of registrosMatricula; let i = index"
-                        >
-                          <td>
-                            <mat-form-field
-                              appearance="outline"
-                              class="table-field"
-                            >
-                              <input
-                                matInput
-                                [(ngModel)]="reg.protocolo"
-                                placeholder="Ex.: PROT-2026-000123"
-                              />
-                            </mat-form-field>
-                          </td>
-
-                          <td>
-                            <mat-form-field
-                              appearance="outline"
-                              class="table-field"
-                            >
-                              <mat-select [(ngModel)]="reg.situacao">
-                                <mat-option value="Em andamento"
-                                  >Em andamento</mat-option
-                                >
-                                <mat-option value="Concluído"
-                                  >Concluído</mat-option
-                                >
-                              </mat-select>
-                            </mat-form-field>
-                          </td>
-
-                          <td>
-                            <div class="anexo-cell">
-                              <span
-                                class="anexo-nome"
-                                *ngIf="reg.anexo; else semArquivo"
-                              >
-                                <mat-icon>description</mat-icon>
-                                {{ reg.anexo }}
-                              </span>
-
-                              <ng-template #semArquivo>
-                                <span class="anexo-vazio"
-                                  >Nenhum arquivo anexado</span
-                                >
-                              </ng-template>
-                            </div>
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-
-                  <ng-template #semMatricula>
-                    <div class="sem-registros">
-                      Nenhum registro de matrícula adicionado.
-                    </div>
-                  </ng-template>
-                </section>-->
 
                 <!-- REGISTRO SPUNET-->
                 <section class="form-section tabela-section">
