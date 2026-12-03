@@ -1129,6 +1129,48 @@ export class Editar implements OnInit {
     });
   }
 
+  abrirLaf() {}
+  abrirLva() {}
+
+  /* -------------------------------------------------------
+   Uploads via Explorer — botões "anexo"
+------------------------------------------------------- */
+
+  onParecerJuridicoAnexado(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const arquivo = input.files?.[0];
+    if (!arquivo) return;
+
+    // TODO: enviar ao backend (FormData) ou guardar referência
+    console.log('Parecer Jurídico Conclusivo anexado:', arquivo.name);
+
+    // Limpa o input para permitir selecionar o mesmo arquivo novamente
+    input.value = '';
+  }
+
+  onPublicacaoDouAnexada(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const arquivo = input.files?.[0];
+    if (!arquivo) return;
+
+    // TODO: enviar ao backend (FormData)
+    console.log('Publicação D.O.U. anexada:', arquivo.name);
+
+    input.value = '';
+  }
+
+  /* -------------------------------------------------------
+   Relatório Revisor (checklist) — gerado automaticamente
+------------------------------------------------------- */
+  abrirRelatorioRevisor(): void {
+    // TODO: chamar o endpoint que gera/baixa o relatório automático.
+    // Ex.: this.relatorioService.baixarChecklist(this.dados.id).subscribe(...)
+    console.log(
+      'Gerar/baixar Relatório Revisor (checklist) do processo',
+      this.dados?.processo,
+    );
+  }
+
   salvar(): void {
     const payload = {
       ...this.dados,

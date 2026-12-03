@@ -6395,26 +6395,38 @@
                 <ng-template matStepLabel> Elaboração de Laudos </ng-template>
 
                 <div class="step-actions">
+                  <!-- 1. Ordem de Serviço -->
                   <button
                     mat-flat-button
                     color="primary"
                     (click)="abrirOrdemServico()"
-                    class="step-actions"
                   >
-                    Ordem de serviço
+                    Ordem de Serviço
                   </button>
+
+                  <!-- 2. Solicitar SCDP -->
                   <button
                     mat-flat-button
                     color="primary"
-                    class="step-actions"
                     (click)="solicitarScdp()"
                   >
                     Solicitar SCDP
                   </button>
+
+                  <!-- 3. LVA (Novo - sem função por enquanto) -->
+                  <button mat-flat-button color="primary" (click)="abrirLva()">
+                    LVA
+                  </button>
+
+                  <!-- 4. LAF (Novo - sem função por enquanto) -->
+                  <button mat-flat-button color="primary" (click)="abrirLaf()">
+                    LAF
+                  </button>
+
+                  <!-- 5. Ata do grupo técnico -->
                   <button
                     mat-flat-button
                     color="primary"
-                    class="step-actions"
                     (click)="abrirLaudo()"
                   >
                     Ata do grupo técnico
@@ -7556,54 +7568,96 @@
                   Revisões e Deliberações
                 </ng-template>
                 <div class="step-actions">
-                  <button mat-flat-button [matMenuTriggerFor]="menuDocumentos">
-                    Documentos
-                    <mat-icon>arrow_drop_down</mat-icon>
+                  <!-- 1. Parecer Técnico Conclusivo -->
+                  <button
+                    mat-flat-button
+                    (click)="abrirParecerTecnicoConclusivo()"
+                  >
+                    Parecer Técnico Conclusivo
                   </button>
 
-                  <mat-menu #menuDocumentos="matMenu">
-                    <button
-                      mat-menu-item
-                      (click)="abrirResolucaoCdr()"
-                      *ngIf="dados?.imovel?.modalidade !== 'Leilão'"
-                    >
-                      Resolução CDR
-                    </button>
-                    <button mat-menu-item (click)="abrirPortariaCdr()">
-                      Portaria CDR
-                    </button>
-                    <button
-                      mat-menu-item
-                      (click)="abrirResolucaoCd()"
-                      *ngIf="dados?.imovel?.modalidade !== 'Leilão'"
-                    >
-                      Resolução CD
-                    </button>
-                    <button mat-menu-item (click)="abrirPortariaCd()">
-                      Portaria CD
-                    </button>
-                    <button
-                      mat-menu-item
-                      (click)="abrirParecerTecnicoConclusivo()"
-                    >
-                      Parecer Técnico Conclusivo
-                    </button>
-                    <button
-                      mat-menu-item
-                      (click)="abrirmodeloDeVotoCD()"
-                      *ngIf="dados?.imovel?.modalidade !== 'Leilão'"
-                    >
-                      Modelo de voto CD
-                    </button>
+                  <!-- 2. Parecer Jurídico Conclusivo — ANEXO (fundo branco) -->
+                  <button
+                    mat-stroked-button
+                    type="button"
+                    class="btn-anexo"
+                    (click)="inputParecerJuridico.click()"
+                  >
+                    <mat-icon>attach_file</mat-icon>
+                    Parecer Jurídico Conclusivo
+                  </button>
+                  <input
+                    #inputParecerJuridico
+                    type="file"
+                    hidden
+                    accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                    (change)="onParecerJuridicoAnexado($event)"
+                  />
 
-                    <button
-                      mat-menu-item
-                      (click)="abrirmodeloDeVotoCdr()"
-                      *ngIf="dados?.imovel?.modalidade !== 'Leilão'"
-                    >
-                      Modelo de voto CDR
-                    </button>
-                  </mat-menu>
+                  <!-- 3. Modelo de voto CDR (Antigo: Voto da Chefia...) -->
+                  <button
+                    mat-flat-button
+                    (click)="abrirmodeloDeVotoCdr()"
+                    *ngIf="dados?.imovel?.modalidade !== 'Leilão'"
+                  >
+                    Modelo de voto CDR
+                  </button>
+
+                  <!-- 4. Resolução CDR / Portaria CDR -->
+                  <button
+                    mat-flat-button
+                    (click)="abrirResolucaoCdr()"
+                    *ngIf="dados?.imovel?.modalidade !== 'Leilão'"
+                  >
+                    Resolução CDR
+                  </button>
+                  <button mat-flat-button (click)="abrirPortariaCdr()">
+                    Portaria CDR
+                  </button>
+
+                  <!-- 5. Relatório Revisor (Checklist) — gerado automaticamente -->
+                  <button mat-flat-button (click)="abrirRelatorioRevisor()">
+                    Relatório Revisor (Checklist)
+                  </button>
+
+                  <!-- 6. Modelo de voto CD (Antigo: Voto da Diretoria...) -->
+                  <button
+                    mat-flat-button
+                    (click)="abrirmodeloDeVotoCD()"
+                    *ngIf="dados?.imovel?.modalidade !== 'Leilão'"
+                  >
+                    Modelo de voto CD
+                  </button>
+
+                  <!-- 7. Resolução CD / Portaria CD -->
+                  <button
+                    mat-flat-button
+                    (click)="abrirResolucaoCd()"
+                    *ngIf="dados?.imovel?.modalidade !== 'Leilão'"
+                  >
+                    Resolução CD
+                  </button>
+                  <button mat-flat-button (click)="abrirPortariaCd()">
+                    Portaria CD
+                  </button>
+
+                  <!-- 8. Publicação Portaria no D.O.U. — ANEXO (fundo branco) -->
+                  <button
+                    mat-stroked-button
+                    type="button"
+                    class="btn-anexo"
+                    (click)="inputPublicacaoDou.click()"
+                  >
+                    <mat-icon>attach_file</mat-icon>
+                    Publicação Portaria no D.O.U.
+                  </button>
+                  <input
+                    #inputPublicacaoDou
+                    type="file"
+                    hidden
+                    accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                    (change)="onPublicacaoDouAnexada($event)"
+                  />
                 </div>
                 <!--<div class="step-actions">
                  

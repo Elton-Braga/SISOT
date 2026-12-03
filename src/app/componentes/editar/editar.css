@@ -69,7 +69,7 @@
    ========================================================= */
 
 .page-content {
-  width: min(1850px, 90%);
+  width: min(1950px, 90%);
   margin: 32px auto;
 
   display: flex;
@@ -379,11 +379,6 @@ mat-form-field {
 }
 
 /* Botões do stepper */
-.step-actions {
-  display: flex;
-  gap: 12px;
-  margin-top: 20px;
-}
 
 /* Responsividade */
 @media (max-width: 768px) {
@@ -801,12 +796,33 @@ mat-form-field {
 /* Ações do stepper */
 .step-actions {
   display: flex;
-  justify-content: flex-start;
+  flex-wrap: wrap; /* Permite que os botões quebrem linha em telas menores */
+  align-items: center;
   gap: 12px;
   margin-top: 20px;
-  padding-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e5e5; /* Linha sutil para separar a tabela dos botões */
 }
 
+.step-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.btn-anexo {
+  background-color: #ffffff !important;
+  border: 1px solid #1351b4 !important; /* Borda azul padrão */
+  color: #1351b4 !important;
+}
+
+.btn-anexo:hover {
+  background-color: #f0f5ff !important;
+}
+.step-actions .btn-nav:first-of-type {
+  margin-left: auto;
+}
 /* =========================================================
    FASE 7 — ANÁLISE DA CADEIA DOMINIAL
 ========================================================= */
@@ -1029,7 +1045,10 @@ mat-form-field {
   }
 
   .step-actions button {
-    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
   }
 }
 
