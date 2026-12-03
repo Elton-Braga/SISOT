@@ -6414,12 +6414,20 @@
                   </button>
 
                   <!-- 3. LVA (Novo - sem função por enquanto) -->
-                  <button mat-flat-button color="primary" (click)="abrirLva()">
+                  <button
+                    mat-flat-button
+                    color="primary"
+                    (click)="solicitarLVA()"
+                  >
                     LVA
                   </button>
 
                   <!-- 4. LAF (Novo - sem função por enquanto) -->
-                  <button mat-flat-button color="primary" (click)="abrirLaf()">
+                  <button
+                    mat-flat-button
+                    color="primary"
+                    (click)="solicitarLAF()"
+                  >
                     LAF
                   </button>
 
@@ -7616,7 +7624,7 @@
                   </button>
 
                   <!-- 5. Relatório Revisor (Checklist) — gerado automaticamente -->
-                  <button mat-flat-button (click)="abrirRelatorioRevisor()">
+                  <button mat-flat-button (click)="relatorioRevisor()">
                     Relatório Revisor (Checklist)
                   </button>
 
@@ -7750,7 +7758,7 @@
                       mat-flat-button
                       color="primary"
                       type="button"
-                      (click)="gerarSolicitacaoEmpenhoMoeda()"
+                      (click)="solicitarEmpenhoMoeda()"
                     >
                       <mat-icon>request_quote</mat-icon>
                       Solicitar empenho moeda

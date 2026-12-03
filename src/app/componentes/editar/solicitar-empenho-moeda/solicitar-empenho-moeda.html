@@ -1,0 +1,80 @@
+<!-- =========================================================
+     DESPACHO — SOMENTE TEXTO (sem campos)
+========================================================== -->
+<div class="form-page despacho-modal">
+  <!-- CABEÇALHO DA PÁGINA -->
+  <header class="pagina-cabecalho">
+    <h1>Despacho de Empenho</h1>
+    <p>
+      Encaminhamento de autos para empenho referente à aquisição de imóvel
+      rural.
+    </p>
+  </header>
+
+  <!-- DOCUMENTO -->
+  <section class="form-section">
+    <article class="documento">
+      <p class="documento-processo">
+        <strong>Processo nº:</strong> 54000.012345/2024-67
+      </p>
+
+      <h3 class="documento-titulo">DESPACHO</h3>
+
+      <p><strong>À</strong> Coordenação-Geral de Obtenção de Terras,</p>
+
+      <p><strong>c/vistas à</strong> Divisão de Assentamentos</p>
+
+      <p class="documento-saudacao">Senhor Diretor,</p>
+
+      <p>Encaminhamos para empenho os autos que trata do imóvel rural:</p>
+
+      <p><strong>Imóvel:</strong> Fazenda Boa Esperança — Uberlândia/MG</p>
+
+      <p><strong>I — Proprietário:</strong> José Carlos de Oliveira</p>
+
+      <p><strong>CPF/CNPJ:</strong> 123.456.789-00</p>
+
+      <p><strong>a) Valor:</strong> R$ 2.450.000,00</p>
+
+      <p>
+        Referido empenho deverá ser feito considerando o Plano Orçamentário:
+      </p>
+
+      <p><strong>PO:</strong> 09.123.4567.8901.0000</p>
+
+      <p><strong>Fonte:</strong> 100 — Recursos Ordinários</p>
+
+      <p class="documento-fecho">Atenciosamente,</p>
+
+      <div class="documento-assinatura">
+        <div class="documento-assinatura-bloco">
+          <span class="documento-assinatura-linha"></span>
+          <span class="documento-assinatura-nome">
+            Chefe de Obtenção — DEO/INCRA
+          </span>
+        </div>
+
+        <button
+          mat-flat-button
+          color="primary"
+          type="button"
+          (click)="onEnviarParaAssinatura()"
+        >
+          <mat-icon>draw</mat-icon>
+          Enviar para assinatura
+        </button>
+      </div>
+    </article>
+  </section>
+
+  <!-- AÇÕES -->
+  <footer class="form-actions">
+    <button mat-stroked-button type="button" (click)="onImprimir()">
+      Imprimir
+    </button>
+
+    <button mat-stroked-button type="button" (click)="onFechar()">
+      Fechar
+    </button>
+  </footer>
+</div>

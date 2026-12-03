@@ -31,8 +31,10 @@ import { IMOVEIS_MOCK } from '../../mock/imovel.mock';
 import { MatMenuModule } from '@angular/material/menu';
 import { ParecerTecnicoConclusivo } from './parecer-tecnico-conclusivo/parecer-tecnico-conclusivo';
 import { ModeloVotoCd } from './modelo-voto-cd/modelo-voto-cd';
+import { SolicitarEmpenhoMoeda } from './solicitar-empenho-moeda/solicitar-empenho-moeda';
 
 import { ModeloDeVotoCdr } from './modelo-de-voto-cdr/modelo-de-voto-cdr';
+import { DespachoParaPagamento } from './despacho-para-pagamento/despacho-para-pagamento';
 
 export interface NotaEmpenho {
   numero: string;
@@ -1019,12 +1021,12 @@ export class Editar implements OnInit {
 
   /* ---------- 4. Despacho para pagamento ---------- */
   gerarDespachoPagamento(): void {
-    // TODO: implementar geração de documento (PDF/DOCX)
-    console.log('Gerar documento: Despacho para pagamento', {
-      imovel: this.nomeImovel,
-      sncr: this.codigoSncr,
-      processoSei: this.processoSei,
-      empenhos: this.notasEmpenhoFase9,
+    this.dialog.open(DespachoParaPagamento, {
+      maxWidth: '1100px',
+      width: '800px',
+      maxHeight: '1100px',
+      height: '90%',
+      panelClass: 'dialog-com-rolagem',
     });
   }
 
@@ -1568,8 +1570,39 @@ export class Editar implements OnInit {
     window.open('https://www2.scdp.gov.br/novoscdp/home.xhtml', '_blank');
   }
 
+  solicitarLVA(): void {
+    window.open(
+      'https://marcorapg.github.io/PrototipoINCRA/obtencoes/documentos/lva',
+      '_blank',
+    );
+  }
+
+  relatorioRevisor(): void {
+    window.open(
+      'https://marcorapg.github.io/PrototipoINCRA/obtencoes/documentos/checklist',
+      '_blank',
+    );
+  }
+
+  solicitarLAF(): void {
+    window.open(
+      'https://marcorapg.github.io/PrototipoINCRA/obtencoes/documentos/laf',
+      '_blank',
+    );
+  }
+
   abrirPortariaCd(): void {
     this.dialog.open(PortariaCd, {
+      maxWidth: '1100px',
+      width: '800px',
+      maxHeight: '1100px',
+      height: '90%',
+      panelClass: 'dialog-com-rolagem',
+    });
+  }
+
+  solicitarEmpenhoMoeda(): void {
+    this.dialog.open(SolicitarEmpenhoMoeda, {
       maxWidth: '1100px',
       width: '800px',
       maxHeight: '1100px',

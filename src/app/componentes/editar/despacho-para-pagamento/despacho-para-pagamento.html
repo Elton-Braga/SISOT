@@ -1,0 +1,172 @@
+<!-- =========================================================
+     DESPACHO PARA PAGAMENTO
+========================================================== -->
+<div class="form-page despacho-modal">
+  <!-- CABEÇALHO DA PÁGINA -->
+  <header class="pagina-cabecalho">
+    <h1>Despacho para Pagamento</h1>
+    <p>Autorização de pagamento referente à obtenção de imóvel rural.</p>
+  </header>
+
+  <!-- DOCUMENTO -->
+  <section class="form-section">
+    <article class="documento">
+      <!-- INSTITUIÇÃO -->
+      <p class="documento-instituicao">
+        Instituto Nacional de Colonização e Reforma Agrária
+      </p>
+
+      <!-- REMETENTE / PROCESSO -->
+      <div class="documento-processo">
+        <p><strong>Remetente:</strong> {{ remetente }}</p>
+        <p><strong>Processo nº:</strong> {{ processoSei }}</p>
+      </div>
+
+      <!-- TÍTULO -->
+      <h3 class="documento-titulo">DESPACHO</h3>
+
+      <!-- DESTINATÁRIO / CÓPIA -->
+      <p><strong>À</strong> {{ destinatario }},</p>
+      <p><strong>c/vistas à</strong> {{ emCopia }}</p>
+
+      <!-- SAUDAÇÃO -->
+      <p class="documento-saudacao">Senhor Diretor,</p>
+
+      <!-- CORPO -->
+      <p>
+        Solicito e autorizo o pagamento distribuído conforme a Nota de Empenho
+        nº <strong>{{ notaEmpenho }}</strong> para obtenção do imóvel rural:
+      </p>
+
+      <p>
+        <strong>Imóvel:</strong>
+        {{ nomeImovel }} — {{ municipioEstado }}
+      </p>
+
+      <!-- TABELA DE PAGAMENTO -->
+      <div class="documento-tabela-wrapper">
+        <table class="documento-tabela">
+          <thead>
+            <tr>
+              <th>Beneficiário</th>
+              <th>CPF</th>
+              <th>Natureza do pagamento</th>
+              <th>Valor</th>
+              <th>Banco destinatário</th>
+              <th>Cód. banco</th>
+              <th>Agência</th>
+              <th>Conta indicada</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (linha of linhas(); track $index) {
+              <tr>
+                <td>
+                  <input
+                    type="text"
+                    [ngModel]="linha.beneficiario"
+                    (ngModelChange)="
+                      atualizarLinha($index, 'beneficiario', $event)
+                    "
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    [ngModel]="linha.cpf"
+                    (ngModelChange)="atualizarLinha($index, 'cpf', $event)"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    [ngModel]="linha.natureza"
+                    (ngModelChange)="atualizarLinha($index, 'natureza', $event)"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    [ngModel]="linha.valor"
+                    (ngModelChange)="atualizarLinha($index, 'valor', $event)"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    [ngModel]="linha.banco"
+                    (ngModelChange)="atualizarLinha($index, 'banco', $event)"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    [ngModel]="linha.codBanco"
+                    (ngModelChange)="atualizarLinha($index, 'codBanco', $event)"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    [ngModel]="linha.agencia"
+                    (ngModelChange)="atualizarLinha($index, 'agencia', $event)"
+                  />
+                </td>
+                <td>
+                  <input
+                    type="text"
+                    [ngModel]="linha.conta"
+                    (ngModelChange)="atualizarLinha($index, 'conta', $event)"
+                  />
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <button
+        class="documento-tabela-adicionar"
+        mat-stroked-button
+        type="button"
+        (click)="adicionarLinha()"
+      >
+        <mat-icon>add</mat-icon>
+        Adicionar linha
+      </button>
+
+      <!-- FECHO -->
+      <p class="documento-fecho">Atenciosamente,</p>
+
+      <!-- ASSINATURA -->
+      <div class="documento-assinatura">
+        <div class="documento-assinatura-bloco">
+          <span class="documento-assinatura-linha"></span>
+          <span class="documento-assinatura-nome">
+            Chefe de Obtenção — DEO/INCRA
+          </span>
+        </div>
+
+        <button
+          mat-flat-button
+          color="primary"
+          type="button"
+          (click)="onEnviarParaAssinatura()"
+        >
+          <mat-icon>draw</mat-icon>
+          Enviar para assinatura
+        </button>
+      </div>
+    </article>
+  </section>
+
+  <!-- AÇÕES -->
+  <footer class="form-actions">
+    <button mat-stroked-button type="button" (click)="onImprimir()">
+      Imprimir
+    </button>
+    <button mat-stroked-button type="button" (click)="onFechar()">
+      Fechar
+    </button>
+  </footer>
+</div>

@@ -1,0 +1,392 @@
+/* =========================================================
+   DESPACHO — tokens (mesmo padrão do despacho-modal)
+========================================================= */
+:host {
+  display: block;
+
+  --texto: #1b1b1b;
+  --texto-medio: #333333;
+  --texto-suave: #555555;
+  --borda: #d9d9d9;
+  --borda-suave: #eeeeee;
+  --fundo: #ffffff;
+  --fundo-suave: #f8f8f8;
+
+  --destaque: #1976d2;
+
+  --raio: 4px;
+
+  --esp-1: 4px;
+  --esp-2: 8px;
+  --esp-3: 16px;
+  --esp-4: 24px;
+  --esp-5: 32px;
+
+  --fonte: 15px;
+  --fonte-sm: 14px;
+  --linha: 1.7;
+}
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+.form-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
+
+  padding: var(--esp-4);
+
+  font-size: var(--fonte);
+  line-height: var(--linha);
+  color: var(--texto);
+}
+
+.despacho-modal {
+  padding: 0;
+  max-width: 100%;
+  margin: 3rem 1rem;
+}
+
+/* =========================================================
+   CABEÇALHO
+========================================================= */
+.pagina-cabecalho {
+  padding-bottom: var(--esp-3);
+  border-bottom: 1px solid var(--borda-suave);
+}
+
+.pagina-cabecalho h1 {
+  margin: 0 0 var(--esp-2);
+
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  line-height: 1.3;
+
+  color: var(--texto);
+}
+
+.pagina-cabecalho p {
+  margin: 0;
+
+  font-size: var(--fonte-sm);
+  color: var(--texto-suave);
+}
+
+/* =========================================================
+   SEÇÃO
+========================================================= */
+.form-section {
+  padding: var(--esp-4);
+
+  background: var(--fundo);
+
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}
+
+/* =========================================================
+   DOCUMENTO
+========================================================= */
+.documento {
+  padding: var(--esp-5);
+
+  background: var(--fundo);
+
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+
+  font-size: var(--fonte);
+  line-height: var(--linha);
+
+  color: var(--texto);
+}
+
+.documento p {
+  margin: 0 0 var(--esp-3);
+}
+
+.documento p:last-child {
+  margin-bottom: 0;
+}
+
+.documento strong {
+  font-weight: 600;
+}
+
+/* ---- instituição ---- */
+.documento-instituicao {
+  margin: 0 0 var(--esp-4);
+
+  font-size: var(--fonte);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* ---- remetente / processo ---- */
+.documento-processo {
+  padding-bottom: var(--esp-3);
+  border-bottom: 1px solid var(--borda-suave);
+}
+
+/* ---- título / saudação / fecho ---- */
+.documento-titulo {
+  margin: var(--esp-4) 0 var(--esp-3);
+
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+
+  text-align: center;
+}
+
+.documento-saudacao {
+  margin-top: var(--esp-4);
+}
+
+.documento-fecho {
+  margin-top: var(--esp-4);
+}
+
+/* =========================================================
+   TABELA DE PAGAMENTO
+========================================================= */
+.documento-tabela-wrapper {
+  margin: var(--esp-4) 0 var(--esp-3);
+
+  overflow-x: auto;
+
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}
+
+.documento-tabela {
+  width: 100%;
+  min-width: 900px;
+
+  border-collapse: collapse;
+
+  font-size: var(--fonte-sm);
+  color: var(--texto);
+}
+
+.documento-tabela th {
+  padding: var(--esp-2) var(--esp-3);
+
+  background: var(--fundo-suave);
+
+  border-bottom: 1px solid var(--borda);
+  border-right: 1px solid var(--borda);
+
+  font-weight: 600;
+  color: var(--texto-medio);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.documento-tabela th:last-child {
+  border-right: none;
+}
+
+.documento-tabela td {
+  padding: 0;
+
+  border-bottom: 1px solid var(--borda-suave);
+  border-right: 1px solid var(--borda-suave);
+
+  vertical-align: middle;
+}
+
+.documento-tabela td:last-child {
+  border-right: none;
+}
+
+.documento-tabela tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.documento-tabela input {
+  box-sizing: border-box;
+
+  width: 100%;
+  min-width: 90px;
+  padding: var(--esp-2) var(--esp-3);
+
+  border: none;
+  background: transparent;
+
+  font: inherit;
+  font-size: var(--fonte-sm);
+  color: var(--texto);
+
+  outline: none;
+}
+
+.documento-tabela input:focus {
+  background: var(--fundo-suave);
+  outline: 2px solid var(--destaque);
+  outline-offset: -2px;
+}
+
+.documento-tabela-adicionar {
+  margin-bottom: var(--esp-4);
+}
+
+/* =========================================================
+   ASSINATURA
+========================================================= */
+.documento-assinatura {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-3);
+
+  margin-top: var(--esp-5);
+  padding-top: var(--esp-4);
+
+  border-top: 1px dashed var(--borda);
+}
+
+.documento-assinatura-bloco {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-2);
+
+  min-width: 260px;
+}
+
+.documento-assinatura-linha {
+  width: 100%;
+  height: 1px;
+
+  background: var(--texto);
+}
+
+.documento-assinatura-nome {
+  font-size: var(--fonte-sm);
+  color: var(--texto-medio);
+  text-align: center;
+}
+
+/* =========================================================
+   AÇÕES
+========================================================= */
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--esp-2);
+
+  padding-top: var(--esp-3);
+
+  border-top: 1px solid var(--borda-suave);
+}
+
+/* =========================================================
+   RESPONSIVIDADE
+========================================================= */
+@media (max-width: 768px) {
+  .form-page {
+    gap: var(--esp-3);
+    padding: var(--esp-3);
+  }
+
+  .pagina-cabecalho h1 {
+    font-size: 18px;
+  }
+
+  .form-section {
+    padding: var(--esp-3);
+  }
+
+  .documento {
+    padding: var(--esp-3);
+    font-size: var(--fonte-sm);
+  }
+
+  .documento-assinatura {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .documento-assinatura-bloco {
+    min-width: 0;
+  }
+
+  .documento-assinatura button,
+  .form-actions button {
+    width: 100%;
+  }
+
+  .documento-tabela-adicionar {
+    width: 100%;
+  }
+
+  .documento-tabela input {
+    min-width: 80px;
+    padding: var(--esp-1) var(--esp-2);
+  }
+}
+
+/* =========================================================
+   IMPRESSÃO — só o documento sai no papel
+========================================================= */
+@media print {
+  .form-page {
+    padding: 0;
+    gap: 0;
+  }
+
+  .pagina-cabecalho,
+  .form-actions,
+  .documento-assinatura button,
+  .documento-tabela-adicionar {
+    display: none !important;
+  }
+
+  .form-section {
+    padding: 0;
+    background: none;
+    border: none;
+  }
+
+  .documento {
+    padding: 0;
+    border: none;
+  }
+
+  /* tabela limpa para impressão */
+  .documento-tabela-wrapper {
+    overflow: visible;
+    border: 1px solid #000;
+    border-radius: 0;
+  }
+
+  .documento-tabela {
+    min-width: 0;
+    font-size: 10px;
+  }
+
+  .documento-tabela th {
+    background: none;
+    border-color: #000;
+    padding: 2px 4px;
+  }
+
+  .documento-tabela td {
+    border-color: #999;
+  }
+
+  .documento-tabela input {
+    padding: 2px 4px;
+    background: none;
+    outline: none;
+    font-size: 10px;
+  }
+}
